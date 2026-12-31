@@ -32,7 +32,10 @@ jobs:
 
       - name: Fix Fabric 1.16.5 mappings
         run: |
-          find working -name "*.java" -exec sed -i 's/CompoundTag/NbtCompound/g; s/putUUID/putUuid/g; s/getUUID/getUuid/g' {} +
+          # Замена для NBT-тегов
+          find working -name "*.java" -exec sed -i 's/CompoundTag/NbtCompound/g' {} +
+          # Замена для ModelPart: copyPositionAndRotation -> copyTransform
+          find working -name "*.java" -exec sed -i 's/copyPositionAndRotation/copyTransform/g' {} +
 
       - name: Prepare Gradle
         working-directory: working
